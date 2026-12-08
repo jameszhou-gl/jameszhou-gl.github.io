@@ -103,110 +103,113 @@ span.highlight {
 //@import "highlights";
 //@import "svg-icons";
 
-/* Publications list */
+/* Publications list
+   Compact rows: fixed-size thumbnail frame, no card chrome. */
 .paper {
   display: flex;
-  gap: 16px;
-  padding: 16px 20px;
-  margin: 16px 0;
-  background: #fff;
-  border: 1px solid #e9e9e9;
-  border-radius: 10px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+  align-items: flex-start;
+  gap: 20px;
+  padding: 0 2.5%;
+  margin: 0 0 22px;
 }
 
+/* every thumbnail sits in the same 190x110 frame;
+   the figure is scaled to fit inside it without cropping */
 .paper .thumb {
-  position: relative;
-  width: 22%;
-  min-width: 200px;
-  max-width: 320px;
-  flex-shrink: 0;
+  flex: 0 0 190px;
+  width: 190px;
+  height: 110px;
+  box-sizing: border-box;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+  overflow: hidden;
+  transition: box-shadow .2s ease;
 }
 
 .paper .thumb img {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 170px;
   display: block;
-  margin: 0 auto;
-  border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .10);
-  transition: transform .2s ease, box-shadow .2s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
-/* subtle lift on hover */
-.paper:hover .thumb img {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .12);
+.paper:hover .thumb {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .14);
 }
 
-/* conference badge */
-.paper .badge {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  background: #1b66d1;
-  color: #fff;
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: .2px;
-  padding: 6px 10px;
-  border-radius: 6px;
+.paper .meta {
+  flex: 1;
+  min-width: 0;
 }
 
-/* right column */
 .paper .meta h3 {
-  margin: 0 0 6px;
-  font-size: 18px;
+  display: block;
+  margin: 0 0 3px;
+  font-size: 16px;
+  font-weight: 700;
   font-style: italic;
-  color: #1a2a5a;
+  line-height: 1.35;
 }
 
 .paper .meta h3 a {
-  text-decoration: none;
   color: #1a2a5a;
   font-size: inherit;
 }
 
 .paper .meta h3 a:hover {
-  text-decoration: underline;
+  color: #f09228;
 }
 
 .paper .authors,
 .paper .venue {
-  margin: 2px 0;
-  font-size: 16px;
+  margin: 0;
+  font-size: 14.5px;
   font-style: italic;
+  line-height: 1.5;
+  color: #222;
+}
+
+.paper .venue {
+  color: #555;
+}
+
+/* links on their own line below the venue */
+.paper .links {
+  margin: 3px 0 0;
 }
 
 .paper .links a {
   margin-right: 12px;
-  font-size: 16px;
+  font-size: 14.5px;
   font-style: italic;
-  text-decoration: none;
-  border-bottom: 1px dotted #777;
   color: #1a56a3;
+  border-bottom: 1px dotted #777;
 }
 
 .paper .links a:hover {
+  color: #f09228;
   border-bottom-color: transparent;
 }
 
 .paper .oral {
-  color: red;
+  color: #c62828;
   font-weight: 700;
   font-style: normal;
 }
 
 /* mobile stacking */
-@media (max-width: 720px) {
+@media (max-width: 600px) {
   .paper {
     flex-direction: column;
+    gap: 10px;
   }
 
   .paper .thumb {
+    flex: none;
     width: 100%;
-    max-width: none;
+    height: 170px;
   }
 }
